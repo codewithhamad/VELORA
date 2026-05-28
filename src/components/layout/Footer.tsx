@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { CTAButton } from "@/components/ui/CTAButton";
+import logo from "@/assents/logo.png";
 
 const product = [
   { to: "/services", label: "Services" },
@@ -16,18 +17,20 @@ const company = [
 export function Footer() {
   return (
     <footer className="border-t border-[var(--border)] bg-[var(--bg-primary)]">
-      <div className="container-wide py-20 grid grid-cols-1 md:grid-cols-3 gap-12">
-        <div className="flex flex-col gap-6">
-          <Link to="/" className="flex items-center gap-2.5">
-            <span className="grid h-8 w-8 place-items-center rounded-[8px] bg-[var(--accent)] text-[var(--accent-dark)] font-[var(--font-display)] font-bold text-sm">
-              G
-            </span>
-            <span className="font-[var(--font-display)] font-bold text-[15px]">GymOS</span>
-          </Link>
-          <p className="text-[14px] text-[var(--text-secondary)] max-w-[280px] leading-relaxed">
-            Growth infrastructure for independent gym owners. We build systems that grow gyms.
-          </p>
-        </div>
+      <div className="container-wide py-20 grid grid-cols-1 md:grid-cols-3 gap-12 px-12">
+        <div className="flex flex-col gap-8">
+  <Link to="/" className="flex items-center">
+    <img
+      src={logo}
+      alt="Velora Logo"
+      className="h-20 w-auto object-contain"
+    />
+  </Link>
+
+  <p className="text-[14px] text-[var(--text-secondary)] max-w-[280px] leading-relaxed">
+    AI-powered growth systems for modern gyms. We build high-converting websites, automations, and member acquisition systems.
+  </p>
+</div>
 
         <div className="grid grid-cols-2 gap-8">
           <div>
@@ -71,7 +74,7 @@ export function Footer() {
       <div className="border-t border-[var(--border)]">
         <div className="container-wide py-6 flex flex-col md:flex-row items-center justify-between gap-3">
           <p className="text-[13px] text-[var(--text-muted)]">
-            © {new Date().getFullYear()} GymOS Agency. Built for gyms.
+            © {new Date().getFullYear()} VELORA Agency. Built for gyms.
           </p>
           <p className="text-[13px] text-[var(--text-muted)]">
             Independent gym owners · USA only

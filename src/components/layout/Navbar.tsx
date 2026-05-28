@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { CTAButton } from "@/components/ui/CTAButton";
 import { cn } from "@/lib/utils";
+import logo from "@/assents/logo.png";
 
 const links = [
   { to: "/", label: "Home" },
@@ -37,7 +38,7 @@ export function Navbar() {
           : "bg-[rgba(11,11,15,0.55)] backdrop-blur-md border-b border-transparent"
       )}
     >
-      <div className="container-wide flex h-[68px] items-center justify-between">
+      {/* <div className="container-wide flex h-[68px] items-center justify-between">
         <Link to="/" className="flex items-center gap-2.5 group" onClick={() => setOpen(false)}>
           <span className="grid h-8 w-8 place-items-center rounded-[8px] bg-[var(--accent)] text-[var(--accent-dark)] font-[var(--font-display)] font-bold text-sm">
             G
@@ -46,7 +47,6 @@ export function Navbar() {
             GymOS
           </span>
         </Link>
-
         <ul className="hidden md:flex items-center gap-1">
           {links.map((l) => (
             <li key={l.to}>
@@ -73,7 +73,51 @@ export function Navbar() {
             {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
         </div>
-      </div>
+      </div> */}
+
+      <div className="container-wide flex h-[90px] items-center justify-between">
+  <Link
+    to="/"
+    className="flex items-center"
+    onClick={() => setOpen(false)}
+  >
+    <img
+      src={logo}
+      alt="GymOS Logo"
+      className="h-24 w-auto object-contain"
+    />
+  </Link>
+
+  <ul className="hidden md:flex items-center gap-1">
+    {links.map((l) => (
+      <li key={l.to}>
+        <Link
+          to={l.to}
+          activeOptions={{ exact: l.to === "/" }}
+          className="rounded-md px-3 py-2 text-[14px] font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)] data-[status=active]:text-[var(--accent)]"
+        >
+          {l.label}
+        </Link>
+      </li>
+    ))}
+  </ul>
+
+  <div className="flex items-center gap-2">
+    <div className="hidden md:block">
+      <CTAButton to="/contact" size="md">
+        Book a Call
+      </CTAButton>
+    </div>
+
+    <button
+      onClick={() => setOpen((v) => !v)}
+      className="md:hidden grid h-10 w-10 place-items-center rounded-md border border-[var(--border)] text-[var(--text-primary)]"
+      aria-label="Toggle menu"
+    >
+      {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+    </button>
+  </div>
+</div>
 
       <AnimatePresence>
         {open && (
